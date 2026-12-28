@@ -11,7 +11,7 @@ on:
 
 jobs:
   pr_agent_job:
-    # 当前仅保留评论命令手动触发；恢复自动触发后，以下条件会按事件类型自动分流
+    # 当前仅保留评论命令手动触发；恢复自动触发后，以下条件可直接复用
     if: |
       github.repository == 'huangxd-/danmu_api' &&
       github.event.sender.type != 'Bot' &&
@@ -34,7 +34,9 @@ jobs:
           config.model: ${{ vars.PR_AGENT_MODEL }}
           config.custom_model_max_tokens: "128000"
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          # 自动审查暂时停用，需要恢复时改回 true
+          # 自动审查和描述暂时停用，需要恢复时切回下面注释中的配置
+          # github_action_config.auto_review: "true"
           github_action_config.auto_review: "false"
+          # github_action_config.auto_describe: "true"
           github_action_config.auto_describe: "false"
           github_action_config.auto_improve: "false"
