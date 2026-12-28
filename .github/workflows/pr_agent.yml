@@ -1,7 +1,8 @@
 name: PR Agent
 
 on:
-  # Disabled automatic PR review: keep workflow file, but do not trigger on pull_request events.
+  # 自动触发暂时停用：保留 workflow 文件，但不自动响应 pull_request 事件。
+  # 如需恢复，请取消下方注释，并将 auto_review/auto_describe/auto_improve 改回 "true"。
   # pull_request:
   #   types: [opened, reopened, ready_for_review, synchronize]
   # pull_request_target:
@@ -26,7 +27,7 @@ jobs:
     permissions:
       issues: write
       pull-requests: write
-      contents: read
+      contents: write
     steps:
       - name: PR Agent action step
         uses: the-pr-agent/pr-agent@main
@@ -36,6 +37,19 @@ jobs:
           config.model: ${{ vars.PR_AGENT_MODEL }}
           config.custom_model_max_tokens: "128000"
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # github_action_config.auto_review: "true"
+          # github_action_config.auto_describe: "true"
+          # github_action_config.auto_improve: "true"
           github_action_config.auto_review: "false"
           github_action_config.auto_describe: "false"
           github_action_config.auto_improve: "false"
+          # 自定义PR描述模板
+          pr_description.extra_instructions: |
+            【中文输出要求】
+            - 所有标题和正文内容必须使用中文。
+            - 保留原有的 Markdown 结构（如标题、列表、表格），但将英文标题翻译为中文。
+          # 自定义PR审查语言
+          pr_reviewer.extra_instructions: |
+            【语言要求】
+            - 审查报告的所有内容（包括标题、描述、建议）必须使用中文。
+            - 代码片段和技术术语可保留英文，但解释说明必须用中文。
