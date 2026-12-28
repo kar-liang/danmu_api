@@ -35,10 +35,12 @@ jobs:
           github_action_config.auto_review: "false"
           github_action_config.auto_describe: "false"
           github_action_config.auto_improve: "false"
+          # 自定义PR描述模板
           pr_description.extra_instructions: |
             【中文输出要求】
             - 所有标题和正文内容必须使用中文。
             - 保留原有的 Markdown 结构（如标题、列表、表格），但将英文标题翻译为中文。
+          # 自定义PR审查语言
           pr_reviewer.extra_instructions: |
             【语言要求】
             - 审查报告的所有内容（包括标题、描述、建议）必须使用中文。
