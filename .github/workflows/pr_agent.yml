@@ -1,8 +1,7 @@
 name: PR Agent
 
 on:
-  # 自动审查暂时停用：保留 workflow 文件不删除上游配置，仅注释自动触发。
-  # 恢复时请取消下方注释，并按需将 auto_review/auto_describe/auto_improve 改回 true。
+  # 自动触发暂时停用，需要恢复时取消以下注释
   # pull_request:
   #   types: [opened, reopened, ready_for_review, synchronize]
   # pull_request_target:
@@ -12,7 +11,7 @@ on:
 
 jobs:
   pr_agent_job:
-    # 只在主仓库运行，Fork 仓库直接跳过，避免 fork 浪费 Actions 额度或因 secrets 缺失失败。
+    # 当前仅保留评论命令手动触发；恢复自动触发后，以下条件会按事件类型自动分流
     if: |
       github.repository == 'huangxd-/danmu_api' &&
       github.event.sender.type != 'Bot' &&
@@ -35,9 +34,7 @@ jobs:
           config.model: ${{ vars.PR_AGENT_MODEL }}
           config.custom_model_max_tokens: "128000"
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          # 自动审查已关闭；手动评论命令仍可触发，例如 /review、/describe、/improve。
-          # github_action_config.auto_review: "true"
+          # 自动审查暂时停用，需要恢复时改回 true
           github_action_config.auto_review: "false"
-          # github_action_config.auto_describe: "true"
           github_action_config.auto_describe: "false"
           github_action_config.auto_improve: "false"
